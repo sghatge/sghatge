@@ -399,3 +399,13 @@ The app is designed for fictional or sanitized aggregate metrics only. No Adobe 
 The [OPSFORGE Build Lab](https://sghatge.streamlit.app/) now includes a dedicated interactive demo workspace for all 14 core modules: OPSFORGE Control Plane, Signal → Execution, Resilience Command Centre, ACC Agent Gate, AJO Journey Time Machine, CampaignPulse AI, AI Readiness Calculator, Email 2030 Showcase, Adobe Campaign v8 Governance, Customer 360 Intelligence, Digital Marketing AI Agents, Campaign v8 Pre-flight Agent, AJO Journey Orchestration Lab and Salesforce CRM AI Lab.
 
 All module demos use synthetic data and do not connect to production systems or execute external actions.
+
+
+## Portfolio maturity & OPSFORGE transformation
+
+The portfolio contains projects at different stages; no repository is represented as production-ready solely because it has a working demo or passing CI.
+
+- [Project maturity matrix](docs/PROJECT_MATURITY_MATRIX.md) — levels, evidence and current exceptions.
+- [OPSFORGE phased transformation roadmap](docs/OPSFORGE_TRANSFORMATION_ROADMAP.md) — governance, reliability, documentation and orchestrator milestones.
+
+The roadmap preserves independent repositories, prioritizes free-tier tooling, and keeps public demonstrations on synthetic or sanitized data.
