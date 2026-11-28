@@ -21,7 +21,7 @@ Turn the existing portfolio of independent MarTech and AI-governance projects in
 
 ### Phase 1 — Establish the baseline
 
-**Status: started**
+**Status: complete**
 
 Deliverables:
 - Publish a portfolio maturity matrix with evidence-based levels and known exceptions.
@@ -36,7 +36,7 @@ Acceptance criteria:
 
 ### Phase 2 — Governance baseline and CI controls
 
-**Status: planned**
+**Status: in progress**
 
 Deliverables:
 - Define a lightweight repository baseline: README, licence/rights statement, SECURITY guidance, contribution guidance, test/build instructions and synthetic-data boundary.
@@ -51,11 +51,11 @@ Acceptance criteria:
 
 ### Phase 3 — Reliability and evaluation
 
-**Status: planned**
+**Status: in progress**
 
 Deliverables:
-- Diagnose and repair Aegis Studio's failing test run.
-- Add deterministic golden fixtures for ACC Agent Gate and selected Safe-to-Send controls.
+- Diagnose and repair Aegis Studio's failing DOCX conversion test (completed; latest Actions run passed).
+- Add deterministic golden fixtures for ACC Agent Gate (eight cases added; CI passed on Python 3.11 and 3.12).
 - Standardize test reports for policy decisions, fail-closed behaviour, approval boundaries and audit records.
 - Add CI to repositories without recorded workflow runs where a meaningful test/build command exists.
 
@@ -106,7 +106,7 @@ Acceptance criteria:
 
 ## Current audit baseline
 
-The 28 November 2026 review covered 39 repositories previously updated: 28 Safe-to-Send episodes and 11 other standalone projects. It observed 36 successful latest workflow runs, one failed run (Aegis Studio), and three repositories with no recorded Actions runs. Three repositories had no recognized licence metadata. These counts are a point-in-time snapshot and should be refreshed before each release decision.
+The initial 28 November 2026 review covered 39 repositories previously updated: 28 Safe-to-Send episodes and 11 other standalone projects. It observed 36 successful latest workflow runs, one failed run (Aegis Studio), and three repositories with no recorded Actions runs. The Aegis DOCX failure has since been fixed and the latest workflow passed. Three repositories had no recognized licence metadata. These counts are point-in-time snapshots and should be refreshed before each release decision.
 
 See [Portfolio maturity matrix](PROJECT_MATURITY_MATRIX.md) for project-level qualifications.
 
