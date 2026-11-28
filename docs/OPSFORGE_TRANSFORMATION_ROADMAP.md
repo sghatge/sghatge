@@ -51,11 +51,11 @@ Acceptance criteria:
 
 ### Phase 3 — Reliability and evaluation
 
-**Status: in progress**
+**Status: in progress — first reliability gates verified**
 
 Deliverables:
-- Diagnose and repair Aegis Studio's failing DOCX conversion test (completed; latest Actions run passed).
-- Add deterministic golden fixtures for ACC Agent Gate (eight cases added; CI passed on Python 3.11 and 3.12).
+- Diagnose and repair Aegis Studio's failing DOCX conversion test (completed; latest Actions run passed with 28 tests and 9 deprecation warnings).
+- Add deterministic golden fixtures for ACC Agent Gate (eight cases added; CI passed with 141 tests on both Python 3.11 and 3.12).
 - Standardize test reports for policy decisions, fail-closed behaviour, approval boundaries and audit records.
 - Add CI to repositories without recorded workflow runs where a meaningful test/build command exists.
 
@@ -113,3 +113,14 @@ See [Portfolio maturity matrix](PROJECT_MATURITY_MATRIX.md) for project-level qu
 ## Change log
 
 - 2026-11-28: Initial phased transformation plan and maturity baseline published.
+
+
+## Verified execution evidence — 28 November 2026
+
+- OPSFORGE repository governance workflow: passed.
+- OPSFORGE existing unit-test workflow: passed.
+- ACC Agent Gate CI: 141 tests passed on Python 3.11 and 141 passed on Python 3.12 after adding the eight golden policy cases.
+- Aegis Studio test workflow: 28 tests passed after replacing the failing DOCX conversion path with python-docx paragraph/table extraction.
+- PuneStack ADR-001: committed and fetched back from GitHub; no backend was resumed.
+
+Warnings remain in Aegis Studio's test output, including a NumPy timedelta deprecation warning. Treat warning cleanup as a follow-up rather than claiming a warning-free build.
