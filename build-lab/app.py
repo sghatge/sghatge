@@ -496,6 +496,100 @@ FRIDAY_PROJECT_DETAILS = {
 }
 
 
+
+PROJECT_DEMO_MAP = {
+    "OPSFORGE": "OPSFORGE Control Plane",
+    "Signal → Execution": "Signal → Execution",
+    "Resilience Command Centre": "Resilience Command Centre",
+    "ACC Agent Gate": "ACC Agent Gate",
+    "AJO Journey Time Machine": "AJO Journey Time Machine",
+    "CampaignPulse AI": "CampaignPulse AI",
+    "AI Readiness Calculator": "AI Readiness Calculator",
+    "Email 2030 Showcase": "Email 2030 Showcase",
+    "Adobe Campaign v8 Governance": "Adobe Campaign v8 Governance",
+    "Customer 360 Intelligence": "Customer 360 Intelligence",
+    "Digital Marketing AI Agents": "Digital Marketing AI Agents",
+    "Campaign v8 Pre-flight Agent": "Campaign v8 Pre-flight Agent",
+    "AJO Journey Orchestration Lab": "AJO Journey Orchestration Lab",
+    "Salesforce CRM AI Lab": "Salesforce CRM AI Lab",
+    "OPSFORGE Agent Gate v2": "OPSFORGE Control Plane"
+}
+
+
+def _render_project_interactive_demo(selected):
+    """Render the matching local, synthetic-data demo directly on its project page."""
+    module = PROJECT_DEMO_MAP.get(selected)
+    if not module:
+        st.info("This project currently has a repository or external preview link, but no dedicated in-page interactive demo is wired yet.")
+        return
+    st.markdown("### Try the interactive demo")
+    st.caption(f"Embedded Build Lab module: {module} · synthetic inputs only · no production actions")
+    if selected in ("OPSFORGE", "OPSFORGE Agent Gate v2"):
+        risk = st.selectbox("Risk tier", ["Low", "Moderate", "High", "Critical"], key=f"{selected}_risk")
+        action = st.selectbox("Requested action", ["Read-only", "Internal draft", "Internal update", "External customer action"], key=f"{selected}_action")
+        sensitive = st.checkbox("Sensitive data involved", key=f"{selected}_sensitive")
+        approver = st.checkbox("Named approver available", value=True, key=f"{selected}_approver")
+        if st.button("Evaluate governed action", key=f"{selected}_evaluate"):
+            blocked = risk == "Critical" or (sensitive and action == "External customer action")
+            hold = not blocked and (risk == "High" or action == "External customer action" or not approver)
+            verdict = "DENY" if blocked else "ESCALATE" if hold else "ALLOW"
+            (st.error if blocked else st.warning if hold else st.success)(verdict)
+            st.json({"project": selected, "decision": verdict, "risk": risk, "action": action, "human_approval_required": hold, "external_action_executed": False})
+    elif selected == "Signal → Execution":
+        signal = st.text_area("Incoming signal", "Campaign workflow failure after a platform change", key="signal_detail_text")
+        relevance = st.slider("Relevance", 0, 100, 80, key="signal_detail_relevance")
+        confidence = st.slider("Evidence confidence", 0, 100, 75, key="signal_detail_confidence")
+        impact = st.selectbox("Impact", ["Low", "Medium", "High", "Critical"], key="signal_detail_impact")
+        if st.button("Score and route signal", key="signal_detail_run"):
+            score = round(.45 * relevance + .35 * confidence + .2 * {"Low": 20, "Medium": 45, "High": 75, "Critical": 100}[impact])
+            st.metric("Priority score", f"{score}/100")
+            st.write("Suggested route:", "Incident owner" if impact in ("High", "Critical") else "Operations analyst")
+            st.warning("Human review required" if score >= 55 else "Queue for later review")
+            st.caption("Simulation only. No ticket or external action is created.")
+    elif selected == "Resilience Command Centre":
+        service = st.selectbox("Service", ["Campaign deployment", "Identity service", "Journey orchestration", "Reporting pipeline"], key="res_service")
+        scenario = st.selectbox("Scenario", ["Region outage", "Credential compromise", "Data delay", "Third-party outage"], key="res_scenario")
+        rto = st.number_input("RTO (hours)", 1, 168, 4, key="res_rto")
+        rpo = st.number_input("RPO (hours)", 0, 72, 1, key="res_rpo")
+        tested = st.checkbox("Recovery plan tested in last 90 days", key="res_tested")
+        if st.button("Assess resilience", key="res_run"):
+            score = max(0, 100 - rto * 2 - rpo * 3 + (15 if tested else 0))
+            st.metric("Illustrative readiness", f"{score}/100")
+            st.write({"service": service, "scenario": scenario, "RTO_hours": rto, "RPO_hours": rpo})
+            (st.success if tested else st.warning)("Recovery evidence recorded" if tested else "Recovery test gap")
+    elif selected == "ACC Agent Gate":
+        campaign = st.text_input("Campaign", "Spring retention", key="acc_detail_campaign")
+        audience = st.number_input("Audience", 0, 10000000, 25000, key="acc_detail_audience")
+        consent = st.selectbox("Consent", ["Passed", "Not run", "Failed"], key="acc_detail_consent")
+        qa = st.selectbox("QA", ["Passed", "Warnings", "Failed"], key="acc_detail_qa")
+        approval = st.selectbox("Approval", ["Approved", "Pending", "Rejected"], key="acc_detail_approval")
+        if st.button("Evaluate campaign gate", key="acc_detail_run"):
+            blocked = consent == "Failed" or qa == "Failed" or approval == "Rejected"
+            hold = not blocked and (consent != "Passed" or qa != "Passed" or approval != "Approved" or audience == 0)
+            verdict = "BLOCK" if blocked else "HOLD FOR HUMAN APPROVAL" if hold else "READY FOR HUMAN RELEASE"
+            (st.error if blocked else st.warning if hold else st.success)(verdict)
+            st.write({"campaign": campaign, "audience": audience, "verdict": verdict, "send_executed": False})
+    elif selected == "OPSFORGE Agent Gate v2":
+        st.caption("Eight-action policy-gate prototype is represented here by a focused decision simulation.")
+        action = st.selectbox("Agent action", ["Read customer profile", "Draft campaign", "Update internal record", "Export audience", "Schedule campaign", "Send customer message", "Change consent", "Delete customer data"], key="agv2_action")
+        risk = st.selectbox("Policy risk", ["Low", "Medium", "High", "Critical"], key="agv2_risk")
+        approval = st.selectbox("Human approval", ["Not required", "Pending", "Approved", "Rejected"], key="agv2_approval")
+        if st.button("Run Agent Gate decision", key="agv2_run"):
+            consequential = action in ["Export audience", "Schedule campaign", "Send customer message", "Change consent", "Delete customer data"]
+            denied = risk == "Critical" or approval == "Rejected"
+            escalated = not denied and (risk == "High" or (consequential and approval != "Approved"))
+            verdict = "DENY" if denied else "ESCALATE" if escalated else "ALLOW"
+            (st.error if denied else st.warning if escalated else st.success)(verdict)
+            st.json({"action": action, "risk": risk, "approval": approval, "decision": verdict, "executed": False, "evidence": "SIMULATED"})
+    else:
+        st.info(f"Open the Demo Studio and select **{module}** for the full interactive workflow.")
+        if st.button("Open matching module in Demo Studio", key=f"open_demo_{selected}"):
+            st.session_state["module_demo_choice"] = module
+            st.session_state["project_demo_launch"] = True
+            st.rerun()
+
+
+
 def _render_project_detail(selected):
     p = next(item for item in PROJECTS if item["name"] == selected)
     st.markdown(f"## {p['name']}")
@@ -514,10 +608,12 @@ def _render_project_detail(selected):
         for item in friday["items"]:
             st.markdown(f"- {item}")
         st.warning(friday["status"])
+    st.divider()
+    _render_project_interactive_demo(selected)
     st.markdown("### Project links")
     st.markdown(f"- [Source repository]({p['repo']})")
-    st.markdown(f"- [Demo / project]({p['demo']})")
-    st.caption("A source repository, prototype or concept is not automatically a production deployment. Status statements are dated snapshots and should be revalidated before external claims.")
+    st.markdown(f"- [External demo / project preview]({p['demo']})")
+    st.caption("The embedded interaction is a synthetic local simulation. External links open the separately hosted project. A source repository, prototype or preview is not automatically a production deployment.")
 
 
 def render_project_detail():
