@@ -107,7 +107,8 @@ PROJECTS = [
  {"name":"AJO Journey Orchestration Lab","research_ids":["agentarch-2026"],"image":"prompt-to-journey.svg","family":"Journey intelligence","stage":"Learning lab","problem":"Teams need a practical environment to reason about orchestration patterns.","proof":"Independent AJO-oriented journey learning and design exercises.","repo":"https://github.com/sghatge/ajo-journey-orchestration-lab","demo":"https://github.com/sghatge/ajo-journey-orchestration-lab","punch":"Orchestration is not a canvas. It is a set of operational decisions."},
  {"name":"Salesforce CRM AI Lab","research_ids":[],"image":"salesforce-crm-lifecycle.svg","family":"Transformation","stage":"Learning lab","problem":"CRM intelligence needs structured lifecycle and decision-support patterns.","proof":"Independent CRM AI learning stream.","repo":"https://github.com/sghatge/salesforce-crm-ai-lab","demo":"https://github.com/sghatge/salesforce-crm-ai-lab","punch":"Customer intelligence becomes valuable when it changes the next action."},
  {"name":"PuneStack","research_ids":[],"image":"opsforge-architecture.svg","family":"Product engineering","stage":"Pre-launch preview · Supabase paused","problem":"Indian businesses need a transparent way to discover and compare AI automation providers.","proof":"Marketplace preview with buyer/provider portals, verified-provider directory, three-way comparison, evidence review and documented launch gates. Backend, buyer submissions, payments and lead allocation remain paused.","repo":"https://github.com/sghatge/punestack","demo":"https://punestack.vercel.app/","punch":"Build trust into the marketplace before switching on transactions."},
- {"name":"Local-first Productivity Tools","research_ids":[],"image":"campaign-intelligence.svg","family":"Product engineering","stage":"Live independent previews","problem":"Everyday business tasks should not require unnecessary data uploads or complex setup.","proof":"MinuteBox and FieldNotes tools for meeting notes, voice tasks, expenses, call recaps, field audits and document briefs.","repo":"https://github.com/sghatge/fieldnotes","demo":"https://fieldnotes-henna.vercel.app/app/","punch":"Useful software can be simple, private and immediately accessible."}
+ {"name":"Local-first Productivity Tools","research_ids":[],"image":"campaign-intelligence.svg","family":"Product engineering","stage":"Live independent previews","problem":"Everyday business tasks should not require unnecessary data uploads or complex setup.","proof":"MinuteBox and FieldNotes tools for meeting notes, voice tasks, expenses, call recaps, field audits and document briefs.","repo":"https://github.com/sghatge/fieldnotes","demo":"https://fieldnotes-henna.vercel.app/app/","punch":"Useful software can be simple, private and immediately accessible."},
+ {"name":"OPSFORGE Agent Gate v2","research_ids":["agentic-platform-evaluation","bounded-autonomy-enterprise"],"image":"opsforge-agent-gate-v2.svg","family":"Governance","stage":"Interactive prototype · Friday build","problem":"Agent autonomy needs explicit policy decisions, human override and verifiable evidence before any consequential action.","proof":"574-line Streamlit prototype with eight gated actions, ALLOW / DENY / ESCALATE decisions, human override, SHA-256 evidence and an evidence log. Prototype prepared; production deployment not claimed.","repo":"https://github.com/sghatge/opsforge","demo":"https://sghatge.streamlit.app/","punch":"Make every agent action explainable, reviewable and bounded."}
 ]
 
 
@@ -167,6 +168,9 @@ def render_portfolio():
         "Salesforce CRM AI Lab": ("☁️","#72a7ff"),
         "PuneStack": ("🇮🇳","#65a5ff"),
         "Local-first Productivity Tools": ("🧰","#6bd6bb"),
+        "Signal → Execution": ("📡","#48d6e8"),
+        "Resilience Command Centre": ("🧯","#f472b6"),
+        "OPSFORGE Agent Gate v2": ("🛡️","#8b7cff"),
     }
     for start in range(0,len(visible),2):
         cols=st.columns(2, gap="medium")
@@ -184,6 +188,7 @@ def render_portfolio():
                   <p class="project-punch">“{p["punch"]}”</p>
                   <div class="project-links"><a href="{p["repo"]}" target="_blank" rel="noopener noreferrer">↗ Repository</a><a href="{p["demo"]}" target="_blank" rel="noopener noreferrer">↗ Live demo / project</a></div>
                 </div>'''
+                st.markdown(image_html(p["image"], p["name"]+" bespoke project artwork"), unsafe_allow_html=True)
                 st.markdown(card_html,unsafe_allow_html=True)
     st.caption("Portfolio inventory is curated from public repositories. A repository link is not a claim that every concept has a hosted interactive demo.")
 
@@ -457,9 +462,72 @@ def render_friday_build_log():
     st.caption("Source of truth: Friday Build Log in the profile README and the linked repositories. Dates and verification states describe the Friday snapshot, not a live status check.")
 
 
+FRIDAY_PROJECT_DETAILS = {
+    "OPSFORGE": {
+        "delivery": "Signal-to-Execution v2 and governed workspace integration",
+        "items": ["RSS intelligence intake and relevance scoring", "Specialist-agent routing with Autonomous / Notify / Approve classification", "Reviewer decisions, approvals and auditable run ledger", "SQLite-backed evidence ledger, tests and deployment guidance"],
+        "status": "Implementation and follow-up fixes committed; CI and live runtime verification were pending in the Friday snapshot.",
+        "links": ["https://github.com/sghatge/opsforge"]
+    },
+    "Signal → Execution": {
+        "delivery": "Signal pipeline hardening",
+        "items": ["RSS intake and relevance scoring", "Specialist routing and governance classification", "Reviewer decision and evidence capture", "SQLite-backed execution/evidence ledger", "Tool-registry syntax and CI dependency fixes committed"],
+        "status": "Code fixes committed; CI and Streamlit runtime/deployment verification pending in the Friday snapshot.",
+        "links": ["https://github.com/sghatge/opsforge"]
+    },
+    "Resilience Command Centre": {
+        "delivery": "v0.1 integrated module",
+        "items": ["Overview", "Live Signals", "Vendor Risk", "Continuity Builder", "AI Exposure", "Methodology", "Scoring tests and GitHub Actions quality workflow"],
+        "status": "Source-level checks passed. GitHub Actions execution and live deployment were not yet verified. Persistence, notifications, PDF reporting and approval/audit workflows remain future enhancements.",
+        "links": ["https://github.com/sghatge/opsforge/tree/main/products/resilience-command-centre"]
+    },
+    "ACC Agent Gate": {
+        "delivery": "v2.1 hardening change set",
+        "items": ["15-second API timeout", "HTTP security regression tests", "Weekly Dependabot configuration", "Zero-cost deployment guide and README updates", "Five files changed; 152 lines added"],
+        "status": "Draft pull request; not merged or deployed. CI for the draft change set was pending in the Friday snapshot.",
+        "links": ["https://github.com/sghatge/acc-agent-gate"]
+    },
+    "OPSFORGE Agent Gate v2": {
+        "delivery": "574-line interactive Streamlit prototype",
+        "items": ["Eight gated actions", "ALLOW / DENY / ESCALATE policy outcomes", "Human override", "SHA-256 evidence and evidence log", "Deployment notes"],
+        "status": "Prototype prepared. Production deployment is not claimed.",
+        "links": ["https://github.com/sghatge/opsforge"]
+    }
+}
+
+
+def render_project_detail():
+    st.markdown("## Project Detail Pages")
+    st.caption("A deeper, evidence-labelled view of each build: bespoke artwork, enterprise problem, implementation proof, repository and maturity boundary.")
+    selected = st.selectbox("Select a project", [p["name"] for p in PROJECTS], key="detail_project")
+    p = next(item for item in PROJECTS if item["name"] == selected)
+    st.markdown(image_html(p["image"], p["name"] + " bespoke project artwork"), unsafe_allow_html=True)
+    st.markdown(f"### {p['name']}")
+    st.markdown(f"**{p['family']}** · {p['stage']}")
+    st.markdown("**Enterprise problem**")
+    st.write(p["problem"])
+    st.markdown("**What the build demonstrates**")
+    st.write(p["proof"])
+    friday = FRIDAY_PROJECT_DETAILS.get(selected)
+    if friday:
+        st.divider()
+        st.markdown("### Friday delivery record · 27 November 2026")
+        st.markdown(f"**Delivery:** {friday['delivery']}")
+        for item in friday["items"]:
+            st.markdown(f"- {item}")
+        st.warning(friday["status"])
+    st.markdown("### Project links")
+    st.markdown(f"- [Source repository]({p['repo']})")
+    st.markdown(f"- [Demo / project]({p['demo']})")
+    st.caption("A source repository, prototype or concept is not automatically a production deployment. Status statements are dated snapshots and should be revalidated before external claims.")
+
+
+
+
 PAGES = [
     st.Page(render_module_demos, title="Interactive Module Demos", icon="🧪"),
     st.Page(render_portfolio, title="Build portfolio", icon="🚀", default=True),
+    st.Page(render_project_detail, title="Project detail pages", icon="🗂️"),
     st.Page(render_concepts, title="Concept gallery", icon="✨"),
     st.Page(render_research, title="Research radar", icon="🧠"),
     st.Page(render_evaluate, title="Evaluate a concept", icon="🧪"),
