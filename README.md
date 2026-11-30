@@ -409,3 +409,50 @@ The portfolio contains projects at different stages; no repository is represente
 - [OPSFORGE phased transformation roadmap](docs/OPSFORGE_TRANSFORMATION_ROADMAP.md) — governance, reliability, documentation and orchestrator milestones.
 
 The roadmap preserves independent repositories, prioritizes free-tier tooling, and keeps public demonstrations on synthetic or sanitized data.
+
+
+## Friday Build Log — 27 November 2026
+
+A dated engineering log of the Friday OPSFORGE and CRM-governance work. Status is deliberately separated: committed code, open review work and unverified deployments are not presented as production releases.
+
+### 1. OPSFORGE — Signal-to-Execution v2
+
+- Integrated public RSS intelligence intake and relevance scoring.
+- Added specialist-agent routing and governance classification: **Autonomous / Notify / Approve**.
+- Connected reviewer decisions, evidence capture, approvals and an auditable run ledger.
+- Added a SQLite-backed execution/evidence ledger, tests, README and deployment guidance.
+- Two follow-up fixes were committed: tool-registry syntax and CI dependency installation (commits `70323b4` and `33b92c4`).
+- **Status:** implementation and fixes committed; CI was still running and Streamlit live-runtime/deployment verification remained pending at the time of the update.
+
+### 2. OPSFORGE — Resilience Command Centre v0.1
+
+- Created the standalone module at `products/resilience-command-centre/` with `streamlit_app.py`, `README.md`, `requirements.txt` and Streamlit configuration.
+- Integrated the resilience workspace into the OPSFORGE application through `resilience_module.py` and navigation updates.
+- Added six workspaces: **Overview, Live Signals, Vendor Risk, Continuity Builder, AI Exposure and Methodology**.
+- Added resilience scoring tests in `tests/test_resilience_scoring.py` and the GitHub Actions workflow `.github/workflows/resilience-quality.yml`.
+- Updated application dependencies for Requests, Pandas and Plotly.
+- **Status:** source changes and tests/workflow files committed; source-level checks passed. GitHub Actions execution and live Streamlit runtime/deployment were not yet verified. Persistence, notifications, PDF reporting, and approval/audit workflows remained future enhancements.
+
+### 3. ACC Agent Gate — v2.1 hardening
+
+- Completed a hardening change set covering a 15-second API timeout, HTTP security regression tests, weekly Dependabot configuration, deployment guidance for a zero-cost setup and README updates.
+- The change set comprised five files (**+152 lines**) and was opened as a **draft pull request**.
+- Existing baseline audit found the policy engine, approvals, authorization, hash-chain audit, MCP server, Streamlit app and automated tests in place; CI had passed on Python 3.11 and 3.12 in run #23.
+- **Status:** v2.1 hardening PR remained draft, CI pending and not merged or deployed. Live Streamlit runtime was independently unverified.
+
+### 4. OPSFORGE Agent Gate v2 prototype
+
+- Produced `opsforge_agent_gate_v2.py` (574 lines), a runnable Streamlit prototype.
+- Demonstrated eight gated actions with **ALLOW / DENY / ESCALATE** decisions, human override, SHA-256 evidence, an evidence log and deployment notes.
+- **Status:** prototype code and README/deployment notes were prepared; do not infer a production deployment from the prototype.
+
+### Friday delivery summary
+
+| Workstream | Delivered | Verification boundary |
+|---|---|---|
+| Signal-to-Execution v2 | RSS intake, scoring, routing, governance decisions, evidence and ledger | CI and live app verification pending |
+| Resilience Command Centre | Standalone v0.1, OPSFORGE integration, six workspaces, tests and CI workflow | Source checks passed; Actions/runtime/deployment pending |
+| ACC Agent Gate v2.1 | Five-file hardening change set and draft PR | Not merged; CI pending; not deployed |
+| OPSFORGE Agent Gate v2 | 574-line interactive prototype and deployment notes | Prototype prepared; production deployment not claimed |
+
+**Operating principle:** keep external actions gated, make evidence inspectable, and distinguish a committed implementation from a passing CI run or a verified live deployment. All public demonstrations must continue to use synthetic or sanitized data.
