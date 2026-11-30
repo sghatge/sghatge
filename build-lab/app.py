@@ -512,7 +512,7 @@ PROJECT_DEMO_MAP = {
     "Campaign v8 Pre-flight Agent": "Campaign v8 Pre-flight Agent",
     "AJO Journey Orchestration Lab": "AJO Journey Orchestration Lab",
     "Salesforce CRM AI Lab": "Salesforce CRM AI Lab",
-    "OPSFORGE Agent Gate v2": "OPSFORGE Control Plane"
+    "OPSFORGE Agent Gate v2": "Agent Gate v2 policy simulation"
 }
 
 
