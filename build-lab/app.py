@@ -524,7 +524,7 @@ def _render_project_interactive_demo(selected):
         return
     st.markdown("### Try the interactive demo")
     st.caption(f"Embedded Build Lab module: {module} · synthetic inputs only · no production actions")
-    if selected in ("OPSFORGE", "OPSFORGE Agent Gate v2"):
+    if selected == "OPSFORGE":
         risk = st.selectbox("Risk tier", ["Low", "Moderate", "High", "Critical"], key=f"{selected}_risk")
         action = st.selectbox("Requested action", ["Read-only", "Internal draft", "Internal update", "External customer action"], key=f"{selected}_action")
         sensitive = st.checkbox("Sensitive data involved", key=f"{selected}_sensitive")
@@ -585,8 +585,7 @@ def _render_project_interactive_demo(selected):
         st.info(f"Open the Demo Studio and select **{module}** for the full interactive workflow.")
         if st.button("Open matching module in Demo Studio", key=f"open_demo_{selected}"):
             st.session_state["module_demo_choice"] = module
-            st.session_state["project_demo_launch"] = True
-            st.rerun()
+            st.switch_page(PAGES[0])
 
 
 
