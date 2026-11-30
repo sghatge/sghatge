@@ -496,17 +496,15 @@ FRIDAY_PROJECT_DETAILS = {
 }
 
 
-def render_project_detail():
-    st.markdown("## Project Detail Pages")
-    st.caption("A deeper, evidence-labelled view of each build: bespoke artwork, enterprise problem, implementation proof, repository and maturity boundary.")
-    selected = st.selectbox("Select a project", [p["name"] for p in PROJECTS], key="detail_project")
+def _render_project_detail(selected):
     p = next(item for item in PROJECTS if item["name"] == selected)
+    st.markdown(f"## {p['name']}")
+    st.caption("Project detail · enterprise problem · implementation evidence · delivery maturity")
     st.markdown(image_html(p["image"], p["name"] + " bespoke project artwork"), unsafe_allow_html=True)
-    st.markdown(f"### {p['name']}")
     st.markdown(f"**{p['family']}** · {p['stage']}")
-    st.markdown("**Enterprise problem**")
+    st.markdown("### Enterprise problem")
     st.write(p["problem"])
-    st.markdown("**What the build demonstrates**")
+    st.markdown("### What the build demonstrates")
     st.write(p["proof"])
     friday = FRIDAY_PROJECT_DETAILS.get(selected)
     if friday:
@@ -522,12 +520,44 @@ def render_project_detail():
     st.caption("A source repository, prototype or concept is not automatically a production deployment. Status statements are dated snapshots and should be revalidated before external claims.")
 
 
+def render_project_detail():
+    st.markdown("## Project Detail Index")
+    st.caption("Choose any build from the portfolio to inspect its individual project profile.")
+    selected = st.selectbox("Select a project", [p["name"] for p in PROJECTS], key="detail_project")
+    _render_project_detail(selected)
+
+
+def render_opsforge_project():
+    _render_project_detail("OPSFORGE")
+
+
+def render_signal_project():
+    _render_project_detail("Signal → Execution")
+
+
+def render_resilience_project():
+    _render_project_detail("Resilience Command Centre")
+
+
+def render_acc_gate_project():
+    _render_project_detail("ACC Agent Gate")
+
+
+def render_agent_gate_v2_project():
+    _render_project_detail("OPSFORGE Agent Gate v2")
+
+
 
 
 PAGES = [
     st.Page(render_module_demos, title="Interactive Module Demos", icon="🧪"),
     st.Page(render_portfolio, title="Build portfolio", icon="🚀", default=True),
     st.Page(render_project_detail, title="Project detail pages", icon="🗂️"),
+    st.Page(render_opsforge_project, title="OPSFORGE", icon="⚙️"),
+    st.Page(render_signal_project, title="Signal → Execution", icon="📡"),
+    st.Page(render_resilience_project, title="Resilience Command Centre", icon="🧯"),
+    st.Page(render_acc_gate_project, title="ACC Agent Gate", icon="🛡️"),
+    st.Page(render_agent_gate_v2_project, title="Agent Gate v2", icon="🔐"),
     st.Page(render_concepts, title="Concept gallery", icon="✨"),
     st.Page(render_research, title="Research radar", icon="🧠"),
     st.Page(render_evaluate, title="Evaluate a concept", icon="🧪"),
