@@ -22,6 +22,8 @@ streamlit run app.py
 ## Included
 
 - Curated build catalogue with repository and demo links.
+- Individual project detail pages with bespoke repository-owned SVG artwork and dated Friday delivery evidence.
+- Friday engineering log aligned with the profile overview and project maturity labels.
 - Research radar connecting recent AI research to relevant prototypes.
 - Transparent, user-entered prototype evaluation rubric with CSV export.
 - LinkedIn post studio with editable copy and downloadable draft.
