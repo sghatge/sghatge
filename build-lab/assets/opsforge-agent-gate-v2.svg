@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">OPSFORGE Agent Gate v2</title>
+<desc id="desc">A governed agent execution control plane with policy evaluation, human override and a tamper-evident evidence trail.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#17143a"/></linearGradient>
+ <linearGradient id="cyan"><stop stop-color="#42d9e8"/><stop offset="1" stop-color="#8b7cff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="960" height="540" rx="30" fill="url(#bg)"/>
+<g stroke="#6e9fcb" opacity=".13"><path d="M0 90H960M0 180H960M0 270H960M0 360H960M0 450H960M120 0V540M240 0V540M360 0V540M480 0V540M600 0V540M720 0V540M840 0V540"/></g>
+<text x="58" y="66" fill="#7fe6f4" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">OPSFORGE · AGENT GATE V2</text>
+<text x="58" y="112" fill="#f4f7ff" font-family="Arial,sans-serif" font-size="32" font-weight="700">Bounded autonomy. Verifiable decisions.</text>
+<circle cx="480" cy="285" r="145" fill="#5b5bff" opacity=".14" filter="url(#glow)"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+ <rect x="55" y="205" width="190" height="150" rx="18" fill="#102c47" stroke="#4bbce4" stroke-width="2"/>
+ <circle cx="150" cy="250" r="25" fill="#1c4d68" stroke="#83e8f6" stroke-width="2"/>
+ <path d="M138 250h24m-12-12v24" stroke="#83e8f6" stroke-width="4" stroke-linecap="round"/>
+ <text x="150" y="302" fill="#fff" font-size="20" font-weight="700">AGENT REQUEST</text><text x="150" y="327" fill="#a9c5dc" font-size="13">Proposed action</text>
+ <path d="M250 280h70m-16-14 16 14-16 14" fill="none" stroke="#70e2ed" stroke-width="5" stroke-linecap="round"/>
+ <rect x="330" y="175" width="300" height="210" rx="22" fill="#171d43" stroke="url(#cyan)" stroke-width="3"/>
+ <path d="M480 205l55 20v45c0 42-24 67-55 82-31-15-55-40-55-82v-45z" fill="#24376a" stroke="#9aabff" stroke-width="3"/>
+ <path d="M455 272l17 17 34-39" fill="none" stroke="#7ce8d7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="480" y="365" fill="#f5f7ff" font-size="19" font-weight="700">POLICY + APPROVAL GATE</text>
+ <path d="M635 280h70m-16-14 16 14-16 14" fill="none" stroke="#70e2ed" stroke-width="5" stroke-linecap="round"/>
+ <rect x="715" y="205" width="190" height="150" rx="18" fill="#142c3e" stroke="#8b7cff" stroke-width="2"/>
+ <path d="M765 245h90M765 267h70M765 289h82" stroke="#91a5d8" stroke-width="5" stroke-linecap="round"/>
+ <text x="810" y="327" fill="#fff" font-size="18" font-weight="700">CONTROLLED</text>
+ <text x="810" y="347" fill="#b7c7e3" font-size="12">Outcome + evidence</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="14" font-weight="700">
+ <rect x="220" y="420" width="150" height="42" rx="21" fill="#173c3d" stroke="#4cd7b0"/><text x="295" y="447" fill="#8af0d4" text-anchor="middle">ALLOW</text>
+ <rect x="405" y="420" width="150" height="42" rx="21" fill="#44331e" stroke="#e9b85f"/><text x="480" y="447" fill="#ffd88b" text-anchor="middle">ESCALATE</text>
+ <rect x="590" y="420" width="150" height="42" rx="21" fill="#492536" stroke="#e879a7"/><text x="665" y="447" fill="#ff9fc1" text-anchor="middle">DENY</text>
+</g>
+<text x="58" y="505" fill="#91a9c6" font-family="Arial,sans-serif" font-size="13">HUMAN OVERRIDE · SHA-256 EVIDENCE · AUDITABLE RUN LOG</text>
+</svg>
