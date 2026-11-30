@@ -92,10 +92,10 @@ def image_html(filename, alt="OPSFORGE AI concept artwork"):
         return f'<div class="project-visual project-visual-fallback" role="img" aria-label="{alt} artwork unavailable"><span>◇</span><small>{alt}</small></div>'
 
 PROJECTS = [
- {"name":"OPSFORGE","research_ids":["gemini-4-neon","agentic-platform-evaluation","bounded-autonomy-enterprise"],"image":"opsforge-architecture.svg","family":"Governance","stage":"Live platform + Streamlit showcase","problem":"AI agents need bounded tools, human approval and an auditable run history.","proof":"Governed agent workspace, approval and override controls, run ledger, Signal → Execution pipeline and Resilience Command Centre.","repo":"https://github.com/sghatge/opsforge","demo":"https://sghatge.streamlit.app/","punch":"Autonomy without accountability is just automation with a bigger blast radius."},
- {"name":"Signal → Execution","research_ids":["agentic-platform-evaluation","bounded-autonomy-enterprise"],"image":"signal-to-execution.svg","family":"Governance","stage":"Integrated Streamlit workspace","problem":"Operational teams need a traceable path from external signals to governed decisions.","proof":"RSS intake, relevance scoring, specialist routing, Autonomous / Notify / Approve classification and reviewer decision ledger. External actions remain disabled.","repo":"https://github.com/sghatge/opsforge","demo":"https://sghatge.streamlit.app/","punch":"Turn signals into decisions—not uncontrolled actions."},
- {"name":"Resilience Command Centre","research_ids":["agentic-platform-evaluation","bounded-autonomy-enterprise"],"image":"resilience-command-centre.svg","family":"Governance","stage":"Integrated OPSFORGE module","problem":"Operational resilience needs a dedicated workspace for structured assessment and response.","proof":"A dedicated resilience module integrated into the OPSFORGE Streamlit navigation.","repo":"https://github.com/sghatge/opsforge/tree/main/products/resilience-command-centre","demo":"https://sghatge.streamlit.app/","punch":"Resilience is designed before the incident, not during it."},
- {"name":"ACC Agent Gate","research_ids":["agentic-platform-evaluation","bounded-autonomy-enterprise"],"image":"acc-agent-gate.svg","family":"Governance","stage":"Live demo","problem":"An AI agent should not be able to trigger a consequential campaign action without policy checks.","proof":"Policy gate, approval boundary and tamper-evident evidence patterns.","repo":"https://github.com/sghatge/acc-agent-gate","demo":"https://sghatge.github.io/acc-agent-gate/","punch":"Put a control plane between the agent and the action."},
+ {"name":"OPSFORGE","research_ids":["gemini-4-neon","agentic-platform-evaluation","bounded-autonomy-enterprise"],"image":"opsforge-architecture.svg","family":"Governance","stage":"Live platform + Streamlit showcase","problem":"AI agents need bounded tools, human approval and an auditable run history.","proof":"Governed agent workspace, approval and override controls, run ledger, Signal → Execution pipeline and Resilience Command Centre. Friday update: Signal pipeline fixes committed; CI and live runtime verification still pending.","repo":"https://github.com/sghatge/opsforge","demo":"https://sghatge.streamlit.app/","punch":"Autonomy without accountability is just automation with a bigger blast radius."},
+ {"name":"Signal → Execution","research_ids":["agentic-platform-evaluation","bounded-autonomy-enterprise"],"image":"signal-to-execution.svg","family":"Governance","stage":"Integrated Streamlit workspace","problem":"Operational teams need a traceable path from external signals to governed decisions.","proof":"RSS intake, relevance scoring, specialist routing, Autonomous / Notify / Approve classification, reviewer decision ledger and SQLite evidence ledger. Friday follow-up fixes committed; CI and live app verification pending. External actions remain disabled.","repo":"https://github.com/sghatge/opsforge","demo":"https://sghatge.streamlit.app/","punch":"Turn signals into decisions—not uncontrolled actions."},
+ {"name":"Resilience Command Centre","research_ids":["agentic-platform-evaluation","bounded-autonomy-enterprise"],"image":"resilience-command-centre.svg","family":"Governance","stage":"Integrated OPSFORGE module","problem":"Operational resilience needs a dedicated workspace for structured assessment and response.","proof":"Friday v0.1: standalone module, OPSFORGE integration and six workspaces—Overview, Live Signals, Vendor Risk, Continuity Builder, AI Exposure and Methodology—with scoring tests and a CI workflow. Source checks passed; GitHub Actions and live deployment remain unverified.","repo":"https://github.com/sghatge/opsforge/tree/main/products/resilience-command-centre","demo":"https://sghatge.streamlit.app/","punch":"Resilience is designed before the incident, not during it."},
+ {"name":"ACC Agent Gate","research_ids":["agentic-platform-evaluation","bounded-autonomy-enterprise"],"image":"acc-agent-gate.svg","family":"Governance","stage":"Live demo","problem":"An AI agent should not be able to trigger a consequential campaign action without policy checks.","proof":"Policy gate, approval boundary and tamper-evident evidence patterns. Friday v2.1 hardening: 15-second API timeout, HTTP security regression tests, weekly Dependabot and zero-cost deployment guide; draft PR, not merged, CI pending.","repo":"https://github.com/sghatge/acc-agent-gate","demo":"https://sghatge.github.io/acc-agent-gate/","punch":"Put a control plane between the agent and the action."},
  {"name":"AJO Journey Time Machine","research_ids":["agentarch-2026","gemini-4-neon"],"image":"ajo-journey-time-machine.svg","family":"Journey intelligence","stage":"Live Streamlit + MCP","problem":"Journey definitions and event streams need deterministic validation before operational use.","proof":"Synthetic scenario simulation, consent gates, risk heuristics and hash-chained audit evidence.","repo":"https://github.com/sghatge/ajo-journey-time-machine","demo":"https://ajo-journey-time-machine.streamlit.app/","punch":"Replay the journey before the customer lives it."},
  {"name":"CampaignPulse AI","research_ids":[],"image":"campaign-intelligence.svg","family":"Journey intelligence","stage":"Live Streamlit","problem":"Campaign teams need transparent diagnostics from aggregate performance metrics.","proof":"Deterministic KPIs, validation, evidence-labelled findings and exportable reports.","repo":"https://github.com/sghatge/campaignpulse-ai","demo":"https://campaignpulse-ai.streamlit.app/","punch":"From campaign numbers to the next operational decision."},
  {"name":"AI Readiness Calculator","research_ids":["agentic-platform-evaluation"],"image":"ai-readiness-calculator.svg","family":"Transformation","stage":"Live web app","problem":"AI adoption needs measurable capability, governance and change-readiness signals.","proof":"31-question assessment, 10 dimensions, what-if simulator and 30-day action plan.","repo":"https://github.com/sghatge/ai-readiness-calculator","demo":"https://sghatge.github.io/ai-readiness-calculator/","punch":"AI adoption is a capability journey—not a licence purchase."},
@@ -375,6 +375,88 @@ def render_module_demos():
 
 
 
+def render_friday_build_log():
+    """Dated, evidence-labelled summary of Friday 27 November 2026 work."""
+    st.markdown("## Friday Engineering Log")
+    st.caption("27 November 2026 · OPSFORGE · CRM governance · Agent safety")
+    st.info("This page mirrors the dated delivery record in the GitHub profile README. It distinguishes committed implementation from pending CI, draft reviews and unverified deployments.")
+    st.markdown("### Delivery dashboard")
+    a,b,c1,d=st.columns(4)
+    a.metric("Workstreams", "4")
+    b.metric("Resilience workspaces", "6")
+    c1.metric("Agent Gate demo actions", "8")
+    d.metric("Prototype source", "574 lines")
+    st.divider()
+
+    with st.expander("01 · OPSFORGE Signal → Execution v2", expanded=True):
+        st.markdown("""
+        **Delivered**
+        - Public RSS intelligence intake and relevance scoring.
+        - Specialist-agent routing with **Autonomous / Notify / Approve** classification.
+        - Reviewer decisions, evidence capture, approvals and an auditable run ledger.
+        - SQLite-backed execution/evidence ledger, tests, README and deployment guidance.
+        - Follow-up fixes committed for tool-registry syntax and CI dependency installation.
+
+        **Verification boundary:** implementation and fixes are committed. CI and Streamlit live-runtime/deployment verification were pending in the Friday update.
+        """)
+        st.markdown("[Open OPSFORGE repository](https://github.com/sghatge/opsforge) · [Signal pipeline source](https://github.com/sghatge/opsforge/blob/main/signal_pipeline.py)")
+
+    with st.expander("02 · Resilience Command Centre v0.1", expanded=True):
+        st.markdown("""
+        **Delivered**
+        - Standalone module with Streamlit app, README, requirements and Streamlit configuration.
+        - Integrated module and navigation in OPSFORGE.
+        - Six workspaces: **Overview, Live Signals, Vendor Risk, Continuity Builder, AI Exposure and Methodology**.
+        - Resilience scoring tests and a dedicated GitHub Actions quality workflow.
+        - Application dependencies updated for Requests, Pandas and Plotly.
+
+        **Verification boundary:** source-level checks passed. GitHub Actions execution and live Streamlit runtime/deployment were not yet verified. Persistence, notifications, PDF reporting and approval/audit workflows remained future enhancements.
+        """)
+        st.markdown("[Open module source](https://github.com/sghatge/opsforge/tree/main/products/resilience-command-centre)")
+
+    with st.expander("03 · ACC Agent Gate v2.1 hardening", expanded=True):
+        st.markdown("""
+        **Change set**
+        - 15-second API timeout.
+        - HTTP security regression tests.
+        - Weekly Dependabot configuration.
+        - Zero-cost deployment guide and README updates.
+        - Five files changed, with 152 lines added.
+
+        **Verification boundary:** submitted as a **draft pull request**. It was not merged or deployed; CI was pending. The previously passing baseline CI run is not evidence that this new draft change set passed.
+        """)
+        st.markdown("[Open ACC Agent Gate repository](https://github.com/sghatge/acc-agent-gate)")
+
+    with st.expander("04 · OPSFORGE Agent Gate v2 prototype", expanded=True):
+        st.markdown("""
+        **Prototype capabilities**
+        - 574-line runnable Streamlit prototype.
+        - Eight gated actions with **ALLOW / DENY / ESCALATE** outcomes.
+        - Human override, SHA-256 evidence, evidence log and deployment notes.
+
+        **Verification boundary:** prototype code and documentation were prepared. This is not a claim of production deployment.
+        """)
+        st.markdown("[Open OPSFORGE repository](https://github.com/sghatge/opsforge)")
+
+    st.divider()
+    st.markdown("### Delivery and verification matrix")
+    st.dataframe([
+        {"Workstream":"Signal → Execution v2","Delivered":"RSS, scoring, routing, governance, evidence ledger","Verification":"CI and live app pending"},
+        {"Workstream":"Resilience Command Centre","Delivered":"v0.1, six workspaces, tests and CI workflow","Verification":"Source checks passed; Actions/runtime pending"},
+        {"Workstream":"ACC Agent Gate v2.1","Delivered":"Hardening change set and draft PR","Verification":"Not merged; CI pending; not deployed"},
+        {"Workstream":"OPSFORGE Agent Gate v2","Delivered":"574-line interactive prototype","Verification":"Prototype prepared; production not claimed"},
+    ], hide_index=True, use_container_width=True)
+    st.markdown("### Engineering operating principles")
+    st.markdown("""
+    - **Fail closed:** consequential actions remain behind deterministic policy gates.
+    - **Human accountability:** approvals and overrides are explicit and attributable.
+    - **Evidence first:** decisions should be inspectable and auditable.
+    - **Honest maturity labels:** a commit is not a CI pass; a CI pass is not a deployment; a demo is not production.
+    - **Data safety:** public demonstrations use synthetic or sanitized data only.
+    """)
+    st.caption("Source of truth: Friday Build Log in the profile README and the linked repositories. Dates and verification states describe the Friday snapshot, not a live status check.")
+
+
 PAGES = [
     st.Page(render_module_demos, title="Interactive Module Demos", icon="🧪"),
     st.Page(render_portfolio, title="Build portfolio", icon="🚀", default=True),
@@ -382,6 +464,7 @@ PAGES = [
     st.Page(render_research, title="Research radar", icon="🧠"),
     st.Page(render_evaluate, title="Evaluate a concept", icon="🧪"),
     st.Page(render_linkedin_studio, title="LinkedIn studio", icon="📣"),
+    st.Page(render_friday_build_log, title="Friday Build Log", icon="🗓️"),
 ]
 
 st.sidebar.markdown("### ⚙️ OPSFORGE")
