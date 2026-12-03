@@ -52,7 +52,32 @@ c3.metric("Return", "4 Jan 2027")
 c4.metric("Route", "BOM ⇄ LHR")
 st.markdown('<div class="note"><b>Live-data integrity:</b> This tracker does not have a connected airline inventory feed. It deliberately does not display unverified flight numbers, schedules, fares, or availability. Add quotes verified on the seller website; the tracker will compare the complete family cost.</div>', unsafe_allow_html=True)
 
-tab1,tab2,tab3,tab4,tab5 = st.tabs(["🔎 Search flights", "📊 Compare saved quotes", "➕ Add a quote", "🧳 Travel readiness", "🔗 Booking sources"])
+# Main-page comparison: the key decision view is visible immediately on opening the app.
+st.subheader("📊 Family flight comparison")
+quotes = st.session_state.get("quotes", [])
+if quotes:
+    home_df = pd.DataFrame(quotes).sort_values("Family total INR", ascending=True).reset_index(drop=True)
+    if budget:
+        home_df["Budget check"] = home_df["Family total INR"].apply(lambda x: "Within budget" if x <= budget else "Over budget")
+    best = home_df.iloc[0]
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Lowest saved family fare", f"₹{best['Family total INR']:,.0f}")
+    m2.metric("Best saved option", str(best["Airline"]))
+    m3.metric("Quotes captured", len(home_df))
+    st.dataframe(home_df, use_container_width=True, hide_index=True, column_config={
+        "Booking URL": st.column_config.LinkColumn("Booking URL", display_text="Open quote")
+    })
+    st.success(f"Lowest entered quote: ₹{best['Family total INR']:,.0f} — {best['Airline']} via {best['Source']}. This is the lowest saved quote, not a live market-wide cheapest result.")
+    d1, d2 = st.columns([1, 5])
+    d1.download_button("⬇️ Export CSV", home_df.to_csv(index=False).encode("utf-8"), "LONDON_Holidays_Flight_Comparison.csv", "text/csv")
+    if d2.button("Clear saved quotes", key="clear_home_quotes"):
+        st.session_state["quotes"] = []
+        st.rerun()
+else:
+    st.info("No flight quotes added yet. Use **Add a quote** below after checking live results on airline or travel websites. Your comparison will appear here automatically.")
+    st.caption("Compare the complete fare for all three passengers, including baggage, seat selection and payment fees.")
+
+tab1,tab3,tab4,tab5 = st.tabs(["🔎 Search flights", "➕ Add a quote", "🧳 Travel readiness", "🔗 Booking sources"])
 
 with tab1:
     st.subheader("Search exact-date nonstop options")
@@ -73,24 +98,6 @@ with tab1:
             st.markdown("- [Search British Airways](https://www.britishairways.com/)")
             st.markdown("- [Search Virgin Atlantic](https://www.virginatlantic.com/)")
     st.info("On each search site, set BOM → LHR and LHR → BOM, select the exact dates, 2 adults + Ryan (age 11), Economy, and the nonstop filter. Check final price after baggage, seats and payment fees.")
-
-with tab2:
-    st.subheader("Saved quote comparison")
-    quotes = st.session_state.get("quotes", [])
-    if quotes:
-        qdf = pd.DataFrame(quotes)
-        qdf = qdf.sort_values("Family total INR", ascending=True)
-        if budget:
-            qdf["Budget check"] = qdf["Family total INR"].apply(lambda x: "Within budget" if x <= budget else "Over budget")
-        st.dataframe(qdf, use_container_width=True, hide_index=True)
-        best = qdf.iloc[0]
-        st.success(f"Lowest saved complete-family quote: ₹{best['Family total INR']:,.0f} — {best['Airline']} via {best['Source']}. This is the lowest quote entered, not a live market-wide cheapest result.")
-        st.download_button("Download comparison CSV", qdf.to_csv(index=False).encode("utf-8"), "LONDON_Holidays_Flight_Comparison.csv", "text/csv")
-        if st.button("Clear saved quotes"):
-            st.session_state["quotes"] = []
-            st.rerun()
-    else:
-        st.info("No quotes saved yet. Add verified quotes in the 'Add a quote' tab. The comparison will rank the total cost for the whole family.")
 
 with tab3:
     st.subheader("Capture a verified round-trip quote")
